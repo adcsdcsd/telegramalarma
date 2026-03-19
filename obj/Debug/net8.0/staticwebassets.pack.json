@@ -1,0 +1,29 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\Users\\USUARIO\\Documents\\SegurityPonciano\\MqttBrokerSegurityPonciano\\wwwroot\\miniapp\\index.html",
+      "PackagePath": "staticwebassets\\miniapp\\index.html"
+    },
+    {
+      "Id": "C:\\Users\\USUARIO\\Documents\\SegurityPonciano\\MqttBrokerSegurityPonciano\\wwwroot\\miniapp\\js\\app.js",
+      "PackagePath": "staticwebassets\\miniapp\\js\\app.js"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.MqttBrokerSegurityPonciano.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.MqttBrokerSegurityPonciano.props",
+      "PackagePath": "build\\MqttBrokerSegurityPonciano.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.MqttBrokerSegurityPonciano.props",
+      "PackagePath": "buildMultiTargeting\\MqttBrokerSegurityPonciano.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.MqttBrokerSegurityPonciano.props",
+      "PackagePath": "buildTransitive\\MqttBrokerSegurityPonciano.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

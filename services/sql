@@ -1,0 +1,14 @@
+
+-- Ver todas las tablas en la base de datos segurity
+SHOW TABLES FROM segurity;
+
+-- Estructura de la tabla users
+DESCRIBE users;
+-- Estructura de la tabla users_data
+DESCRIBE user_data;
+
+-- Estructura de la tabla guests  
+DESCRIBE guests;
+
+-- Estructura de la tabla devices
+DESCRIBE devices;

@@ -1,0 +1,58 @@
+{
+  "Version": 1,
+  "Hash": "rSbgARjR1By3ZYa900F/g8j/UsJFdPy5goT2OcJztOQ=",
+  "Source": "MqttBrokerSegurityPonciano",
+  "BasePath": "_content/MqttBrokerSegurityPonciano",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "MqttBrokerSegurityPonciano\\wwwroot",
+      "Source": "MqttBrokerSegurityPonciano",
+      "ContentRoot": "C:\\Users\\USUARIO\\Documents\\SegurityPonciano\\MqttBrokerSegurityPonciano\\wwwroot\\",
+      "BasePath": "_content/MqttBrokerSegurityPonciano",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\USUARIO\\Documents\\SegurityPonciano\\MqttBrokerSegurityPonciano\\wwwroot\\miniapp\\index.html",
+      "SourceId": "MqttBrokerSegurityPonciano",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\USUARIO\\Documents\\SegurityPonciano\\MqttBrokerSegurityPonciano\\wwwroot\\",
+      "BasePath": "_content/MqttBrokerSegurityPonciano",
+      "RelativePath": "miniapp/index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\miniapp\\index.html"
+    },
+    {
+      "Identity": "C:\\Users\\USUARIO\\Documents\\SegurityPonciano\\MqttBrokerSegurityPonciano\\wwwroot\\miniapp\\js\\app.js",
+      "SourceId": "MqttBrokerSegurityPonciano",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\USUARIO\\Documents\\SegurityPonciano\\MqttBrokerSegurityPonciano\\wwwroot\\",
+      "BasePath": "_content/MqttBrokerSegurityPonciano",
+      "RelativePath": "miniapp/js/app.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\miniapp\\js\\app.js"
+    }
+  ]
+}

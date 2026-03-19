@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini App Seguridad</title>
+    
+    <!-- SDK de Telegram -->
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: var(--tg-theme-bg-color, #f5f5f5);
+            color: var(--tg-theme-text-color, #333);
+            padding: 16px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: var(--tg-theme-secondary-bg-color, #ffffff);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--tg-theme-accent-text-color, #0088cc);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding: 16px;
+            background: var(--tg-theme-bg-color, #ffffff);
+            border-radius: 12px;
+            border: 1px solid var(--tg-theme-hint-color, #e0e0e0);
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--tg-theme-accent-text-color, #0088cc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .user-details {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .user-status {
+            font-size: 14px;
+            color: var(--tg-theme-hint-color, #666);
+        }
+
+        .devices-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;  /* ✅ 2 columnas iguales */
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.device-card {
+    background: var(--tg-theme-secondary-bg-color, #ffffff);
+    border-radius: 10px;
+    padding: 12px;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+        .device-card.active {
+            border-color: #4CAF50;
+            background: rgba(76, 175, 80, 0.05);
+        }
+
+        .device-card.inactive {
+            border-color: #f44336;
+            background: rgba(244, 67, 54, 0.05);
+        }
+
+        .device-place {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+        .device-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.active { background: #4CAF50; }
+        .status-indicator.inactive { background: #f44336; }
+
+        .status-text {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .device-btn {
+    width: 100%;
+    padding: 8px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    background: var(--tg-theme-button-color, #40a7e3);
+    color: var(--tg-theme-button-text-color, #ffffff);
+}
+
+        .device-btn:hover {
+            opacity: 0.9;
+        }
+
+        .device-btn:active {
+            transform: scale(0.98);
+        }
+
+        .action-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-activate {
+            background: #4CAF50;
+            color: white;
+        }
+
+        .btn-deactivate {
+            background: #f44336;
+            color: white;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: var(--tg-theme-hint-color, #666);
+        }
+
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 16px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #ffcdd2;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--tg-theme-hint-color, #999);
+            margin-top: 20px;
+            padding: 16px;
+        }
+
+        .last-update {
+            font-size: 12px;
+            color: var(--tg-theme-hint-color, #999);
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        .site-header {
+    grid-column: 1 / -1;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    padding-left: 4px;
+    font-weight: bold;
+    color: var(--tg-theme-text-color, #333);
+    border-bottom: 1px solid var(--tg-theme-hint-color, #ccc);
+}
+
+.site-header h3 {
+    font-size: 18px;
+    margin: 0;
+}
+
+
+.site-header {
+    grid-column: 1 / -1;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    background: var(--tg-theme-secondary-bg-color, #f0f0f0);
+    border-radius: 8px;
+    font-weight: bold;
+    color: var(--tg-theme-text-color, #333);
+    border-left: 4px solid var(--tg-theme-accent-text-color, #0088cc);
+}
+
+.site-header h3 {
+    font-size: 18px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Separador visual entre sitios */
+.site-group {
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px dashed var(--tg-theme-hint-color, #ccc);
+}
+
+/* Estilos adicionales para mejorar la UX */
+.device-counter {
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--tg-theme-secondary-bg-color, #f5f5f5);
+    border-radius: 10px;
+    font-size: 14px;
+    text-align: center;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px 20px;
+    background: var(--tg-theme-secondary-bg-color, #f9f9f9);
+    border-radius: 16px;
+    border: 2px dashed var(--tg-theme-hint-color, #ccc);
+}
+
+.device-card button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.refresh-btn {
+    background: var(--tg-theme-button-color, #40a7e3);
+    color: var(--tg-theme-button-text-color, white);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.refresh-btn:hover {
+    transform: scale(1.1);
+}
+
+.refresh-btn:active {
+    transform: scale(0.95);
+}
+
+/* Mejoras para Telegram */
+@media (prefers-color-scheme: dark) {
+    .device-card {
+        background: var(--tg-theme-secondary-bg-color, #2c2c2c);
+    }
+    
+    .empty-state {
+        background: var(--tg-theme-secondary-bg-color, #2c2c2c);
+    }
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏠 Panel de Seguridad</h1>
+            <p>Controlá tus dispositivos desde acá</p>
+        </div>
+
+        <!-- User Info -->
+        <div class="user-info" id="userInfo">
+            <div class="user-avatar" id="userAvatar"></div>
+            <div class="user-details">
+                <div class="user-name" id="userName">Cargando...</div>
+                <div class="user-status" id="userStatus">Verificando cuenta...</div>
+            </div>
+        </div>
+
+        <!-- Error Message (hidden by default) -->
+        <div class="error-message" id="errorMessage" style="display: none;"></div>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">Cargando dispositivos...</div>
+
+        <!-- Devices Grid (hidden by default) -->
+        <div id="devicesContainer" style="display: none;">
+            <div class="devices-grid" id="devicesGrid"></div>
+<!-- ✅ Action Buttons (igual, abajo) -->
+<div class="action-buttons">
+    <button class="action-btn btn-activate" onclick="controlAll(true)">
+        🔛 ACTIVAR TODOS
+    </button>
+    <button class="action-btn btn-deactivate" onclick="controlAll(false)">
+        🔴 DESACTIVAR TODOS
+    </button>
+</div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div id="lastUpdate"></div>
+            Sistema de Seguridad v1.0
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
